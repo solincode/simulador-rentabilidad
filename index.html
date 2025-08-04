@@ -5,56 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulador de Rentabilidad</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .help-text {
+      font-size: 14px;
+      color: #00a6fb;
+      font-family: "Montserrat", sans-serif;
+      margin-top: 4px;
+      margin-bottom: 15px;
+    }
+
+    .intro-text {
+      font-size: 16px;
+      color: #333;
+      font-family: "Montserrat", sans-serif;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
     <h1>Simulador de Rentabilidad</h1>
 
+    <p class="intro-text">
+      Este simulador te ayuda a calcular el <strong>precio ideal</strong> para tus productos o servicios según tus costos, producción y ganancias esperadas. Escribe tus datos mensuales reales o estimados y obtén una recomendación automática.
+    </p>
+
     <div class="input-group">
       <label>Renta:</label>
       <input type="number" id="renta" />
+      <div class="help-text">Gasto mensual por arriendo de local, oficina o espacio de trabajo.</div>
 
       <label>Servicios:</label>
       <input type="number" id="servicios" />
+      <div class="help-text">Incluye luz, agua, internet, teléfono y otros servicios básicos mensuales.</div>
 
       <label>Permisos:</label>
       <input type="number" id="permisos" />
+      <div class="help-text">Costos de patentes, permisos, trámites legales o registros mensuales.</div>
 
       <label>Sueldos:</label>
       <input type="number" id="sueldos" />
+      <div class="help-text">Total de sueldos que pagas al mes, incluyendo colaboradores si los tienes.</div>
 
       <label>Impuestos:</label>
       <input type="number" id="impuestos" />
+      <div class="help-text">Cargas tributarias mensuales como IVA, retenciones u otros impuestos.</div>
 
       <label>Insumos:</label>
       <input type="number" id="insumos" />
+      <div class="help-text">Materiales, ingredientes o productos necesarios para tu operación mensual.</div>
 
       <label>Mantención:</label>
       <input type="number" id="mantencion" />
+      <div class="help-text">Costos de reparación, mantención o mantenimiento de tus herramientas o equipos.</div>
 
       <label>Empaquetado:</label>
       <input type="number" id="empaquetado" />
+      <div class="help-text">Costos de presentación o entrega: cajas, bolsas, etiquetas, etc.</div>
 
       <label>Capacitación:</label>
       <input type="number" id="capacitacion" />
+      <div class="help-text">Cursos, licencias o herramientas educativas que pagues al mes.</div>
 
       <label>Producción mensual:</label>
       <input type="number" id="produccion" />
+      <div class="help-text">
+        ¿Cuántos productos, servicios o entregas completas mensualmente?<br>
+        <strong>Ej:</strong> Si vendes 30 pasteles, realizas 4 obras o haces 15 sesiones, escribe ese número.
+      </div>
 
       <label>Promoción unidad:</label>
       <input type="number" id="promo_unitario" />
+      <div class="help-text">Monto que inviertes para promocionar una sola unidad o servicio (ej: publicidad).</div>
 
       <label>ROI deseado (%):</label>
       <input type="range" id="roi_deseado" min="0" max="100" value="30" />
       <span id="roi_val">30%</span>
+      <div class="help-text">
+        Margen de ganancia que esperas obtener. <br>
+        <strong>Ej:</strong> Para ganar un 40% sobre tus costos, escribe <strong>40</strong>.
+      </div>
 
       <label>Descuento (%):</label>
       <input type="range" id="descuento" min="0" max="100" value="20" />
       <span id="descuento_val">20%</span>
+      <div class="help-text">
+        Porcentaje de descuento que aplicas normalmente. <br>
+        <strong>Ej:</strong> Si sueles dar 10% de rebaja, escribe <strong>10</strong>.
+      </div>
 
       <label>
         <input type="checkbox" id="usar_escenario" /> ¿Usar escenario adicional?
       </label>
+      <div class="help-text">
+        Activa esta opción si quieres comparar dos situaciones diferentes. <br>
+        <strong>Ej:</strong> Precio normal vs. precio con descuento, o sin promoción vs. con campaña publicitaria.
+      </div>
 
       <div id="escenario_box" style="display: none;">
         <label>Tipo escenario:</label>
@@ -62,10 +109,16 @@
           <option value="2x1">2x1</option>
           <option value="descuento">Segundo producto con descuento</option>
         </select>
+        <div class="help-text">
+          Selecciona el tipo de escenario alternativo que quieres simular.
+        </div>
 
         <label>Descuento 2° producto (%):</label>
         <input type="range" id="escenario_descuento" min="0" max="100" value="50" />
         <span id="escenario_descuento_val">50%</span>
+        <div class="help-text">
+          ¿Qué porcentaje de descuento aplicas al segundo producto en este escenario?
+        </div>
       </div>
 
       <button onclick="calcularRentabilidad()" class="boton-estilo">Calcular rentabilidad</button>
@@ -77,4 +130,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
